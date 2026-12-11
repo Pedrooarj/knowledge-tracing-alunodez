@@ -1,0 +1,442 @@
+{
+  "n_alvos_teste": 100189,
+  "subconjuntos": {
+    "total": {
+      "n": 100189,
+      "pct_dos_alvos": 1.0,
+      "pct_mesma_resposta_do_anterior": 0.7181,
+      "taxa_acerto": 0.6603
+    },
+    "mesma_habilidade": {
+      "n": 54614,
+      "pct_dos_alvos": 0.5451,
+      "pct_mesma_resposta_do_anterior": 0.6653,
+      "taxa_acerto": 0.6686
+    },
+    "habilidade_diferente": {
+      "n": 45575,
+      "pct_dos_alvos": 0.4549,
+      "pct_mesma_resposta_do_anterior": 0.7813,
+      "taxa_acerto": 0.6504
+    }
+  },
+  "modelos": {
+    "Repete a resposta anterior": {
+      "total": {
+        "auc": 0.686,
+        "acuracia": 0.7181,
+        "brier": 0.2819
+      },
+      "mesma_habilidade": {
+        "auc": 0.6389,
+        "acuracia": 0.6653,
+        "brier": 0.3347
+      },
+      "habilidade_diferente": {
+        "auc": 0.7429,
+        "acuracia": 0.7813,
+        "brier": 0.2187
+      }
+    },
+    "Media movel (ultimas 5)": {
+      "total": {
+        "auc": 0.6843,
+        "acuracia": 0.6892,
+        "brier": 0.2315
+      },
+      "mesma_habilidade": {
+        "auc": 0.6918,
+        "acuracia": 0.6926,
+        "brier": 0.2325
+      },
+      "habilidade_diferente": {
+        "auc": 0.6796,
+        "acuracia": 0.6852,
+        "brier": 0.2303
+      }
+    },
+    "Regressao logistica (PFA)": {
+      "total": {
+        "auc": 0.7159,
+        "acuracia": 0.713,
+        "brier": 0.1922
+      },
+      "mesma_habilidade": {
+        "auc": 0.7194,
+        "acuracia": 0.7194,
+        "brier": 0.1897
+      },
+      "habilidade_diferente": {
+        "auc": 0.7123,
+        "acuracia": 0.7052,
+        "brier": 0.1952
+      }
+    },
+    "PFA reforcado": {
+      "total": {
+        "auc": 0.7655,
+        "acuracia": 0.7391,
+        "brier": 0.1772
+      },
+      "mesma_habilidade": {
+        "auc": 0.725,
+        "acuracia": 0.7177,
+        "brier": 0.19
+      },
+      "habilidade_diferente": {
+        "auc": 0.815,
+        "acuracia": 0.7648,
+        "brier": 0.1619
+      }
+    },
+    "BKT": {
+      "total": {
+        "auc": 0.7102,
+        "acuracia": 0.7154,
+        "brier": 0.1932
+      },
+      "mesma_habilidade": {
+        "auc": 0.7124,
+        "acuracia": 0.7217,
+        "brier": 0.1909
+      },
+      "habilidade_diferente": {
+        "auc": 0.7077,
+        "acuracia": 0.7078,
+        "brier": 0.1961
+      }
+    },
+    "DKT LSTM": {
+      "total": {
+        "auc": 0.8164,
+        "auc_desvio": 0.0007,
+        "acuracia": 0.7697,
+        "acuracia_desvio": 0.0002,
+        "brier": 0.1558,
+        "brier_desvio": 0.0002
+      },
+      "mesma_habilidade": {
+        "auc": 0.7374,
+        "auc_desvio": 0.0008,
+        "acuracia": 0.7278,
+        "acuracia_desvio": 0.0004,
+        "brier": 0.1844,
+        "brier_desvio": 0.0004
+      },
+      "habilidade_diferente": {
+        "auc": 0.8916,
+        "auc_desvio": 0.0014,
+        "acuracia": 0.82,
+        "acuracia_desvio": 0.0,
+        "brier": 0.1215,
+        "brier_desvio": 0.0007
+      }
+    },
+    "DKT GRU": {
+      "total": {
+        "auc": 0.8217,
+        "auc_desvio": 0.0006,
+        "acuracia": 0.7727,
+        "acuracia_desvio": 0.0008,
+        "brier": 0.1536,
+        "brier_desvio": 0.0003
+      },
+      "mesma_habilidade": {
+        "auc": 0.7451,
+        "auc_desvio": 0.0003,
+        "acuracia": 0.7313,
+        "acuracia_desvio": 0.0012,
+        "brier": 0.1819,
+        "brier_desvio": 0.0003
+      },
+      "habilidade_diferente": {
+        "auc": 0.8946,
+        "auc_desvio": 0.001,
+        "acuracia": 0.8222,
+        "acuracia_desvio": 0.0008,
+        "brier": 0.1198,
+        "brier_desvio": 0.0004
+      }
+    },
+    "DKT RNN": {
+      "total": {
+        "auc": 0.8169,
+        "auc_desvio": 0.0007,
+        "acuracia": 0.77,
+        "acuracia_desvio": 0.0003,
+        "brier": 0.1557,
+        "brier_desvio": 0.0001
+      },
+      "mesma_habilidade": {
+        "auc": 0.743,
+        "auc_desvio": 0.0003,
+        "acuracia": 0.7309,
+        "acuracia_desvio": 0.0005,
+        "brier": 0.1828,
+        "brier_desvio": 0.0003
+      },
+      "habilidade_diferente": {
+        "auc": 0.8881,
+        "auc_desvio": 0.0012,
+        "acuracia": 0.8169,
+        "acuracia_desvio": 0.0012,
+        "brier": 0.1233,
+        "brier_desvio": 0.0005
+      }
+    }
+  },
+  "pfa_reforcado_coef_extras": {
+    "resposta_anterior": 1.1473,
+    "log1p_acertos_totais": 0.4751,
+    "log1p_erros_totais": -0.5006
+  },
+  "dkt_por_semente": {
+    "DKT LSTM": {
+      "42": {
+        "total": {
+          "auc": 0.8171,
+          "acuracia": 0.7696,
+          "brier": 0.1556
+        },
+        "mesma_habilidade": {
+          "auc": 0.7367,
+          "acuracia": 0.7276,
+          "brier": 0.1847
+        },
+        "habilidade_diferente": {
+          "auc": 0.8932,
+          "acuracia": 0.8199,
+          "brier": 0.1207
+        }
+      },
+      "7": {
+        "total": {
+          "auc": 0.8164,
+          "acuracia": 0.77,
+          "brier": 0.1557
+        },
+        "mesma_habilidade": {
+          "auc": 0.7383,
+          "acuracia": 0.7282,
+          "brier": 0.184
+        },
+        "habilidade_diferente": {
+          "auc": 0.891,
+          "acuracia": 0.82,
+          "brier": 0.1217
+        }
+      },
+      "123": {
+        "total": {
+          "auc": 0.8157,
+          "acuracia": 0.7696,
+          "brier": 0.156
+        },
+        "mesma_habilidade": {
+          "auc": 0.737,
+          "acuracia": 0.7276,
+          "brier": 0.1845
+        },
+        "habilidade_diferente": {
+          "auc": 0.8907,
+          "acuracia": 0.82,
+          "brier": 0.1219
+        }
+      }
+    },
+    "DKT GRU": {
+      "42": {
+        "total": {
+          "auc": 0.8224,
+          "acuracia": 0.7728,
+          "brier": 0.1534
+        },
+        "mesma_habilidade": {
+          "auc": 0.7451,
+          "acuracia": 0.7309,
+          "brier": 0.1818
+        },
+        "habilidade_diferente": {
+          "auc": 0.8956,
+          "acuracia": 0.8231,
+          "brier": 0.1193
+        }
+      },
+      "7": {
+        "total": {
+          "auc": 0.8214,
+          "acuracia": 0.7719,
+          "brier": 0.1539
+        },
+        "mesma_habilidade": {
+          "auc": 0.7447,
+          "acuracia": 0.7304,
+          "brier": 0.1822
+        },
+        "habilidade_diferente": {
+          "auc": 0.8944,
+          "acuracia": 0.8215,
+          "brier": 0.1199
+        }
+      },
+      "123": {
+        "total": {
+          "auc": 0.8213,
+          "acuracia": 0.7733,
+          "brier": 0.1536
+        },
+        "mesma_habilidade": {
+          "auc": 0.7453,
+          "acuracia": 0.7327,
+          "brier": 0.1816
+        },
+        "habilidade_diferente": {
+          "auc": 0.8937,
+          "acuracia": 0.8221,
+          "brier": 0.1201
+        }
+      }
+    },
+    "DKT RNN": {
+      "42": {
+        "total": {
+          "auc": 0.8168,
+          "acuracia": 0.7697,
+          "brier": 0.1557
+        },
+        "mesma_habilidade": {
+          "auc": 0.7427,
+          "acuracia": 0.7309,
+          "brier": 0.1829
+        },
+        "habilidade_diferente": {
+          "auc": 0.8882,
+          "acuracia": 0.8163,
+          "brier": 0.1232
+        }
+      },
+      "7": {
+        "total": {
+          "auc": 0.8176,
+          "acuracia": 0.7704,
+          "brier": 0.1556
+        },
+        "mesma_habilidade": {
+          "auc": 0.7431,
+          "acuracia": 0.7304,
+          "brier": 0.1829
+        },
+        "habilidade_diferente": {
+          "auc": 0.8892,
+          "acuracia": 0.8183,
+          "brier": 0.1228
+        }
+      },
+      "123": {
+        "total": {
+          "auc": 0.8163,
+          "acuracia": 0.77,
+          "brier": 0.1558
+        },
+        "mesma_habilidade": {
+          "auc": 0.7433,
+          "acuracia": 0.7314,
+          "brier": 0.1824
+        },
+        "habilidade_diferente": {
+          "auc": 0.8868,
+          "acuracia": 0.8162,
+          "brier": 0.1238
+        }
+      }
+    }
+  },
+  "conferencia_metrics_json": {
+    "Media movel (ultimas 5)": {
+      "auc_reproduzida": 0.6843,
+      "auc_metrics_json": 0.6843,
+      "dif": 0.0
+    },
+    "Regressao logistica (PFA)": {
+      "auc_reproduzida": 0.7159,
+      "auc_metrics_json": 0.7159,
+      "dif": 0.0
+    },
+    "BKT": {
+      "auc_reproduzida": 0.7102,
+      "auc_metrics_json": 0.7102,
+      "dif": 0.0
+    },
+    "DKT LSTM s42": {
+      "auc_reproduzida": 0.8171,
+      "auc_metrics_json": 0.8171,
+      "dif": 0.0
+    },
+    "DKT LSTM s7": {
+      "auc_reproduzida": 0.8164,
+      "auc_metrics_json": 0.8164,
+      "dif": 0.0
+    },
+    "DKT LSTM s123": {
+      "auc_reproduzida": 0.8157,
+      "auc_metrics_json": 0.8157,
+      "dif": 0.0
+    },
+    "DKT GRU s42": {
+      "auc_reproduzida": 0.8224,
+      "auc_metrics_json": 0.8224,
+      "dif": 0.0
+    },
+    "DKT GRU s7": {
+      "auc_reproduzida": 0.8214,
+      "auc_metrics_json": 0.8214,
+      "dif": 0.0
+    },
+    "DKT GRU s123": {
+      "auc_reproduzida": 0.8213,
+      "auc_metrics_json": 0.8213,
+      "dif": 0.0
+    },
+    "DKT RNN s42": {
+      "auc_reproduzida": 0.8168,
+      "auc_metrics_json": 0.8168,
+      "dif": 0.0
+    },
+    "DKT RNN s7": {
+      "auc_reproduzida": 0.8176,
+      "auc_metrics_json": 0.8176,
+      "dif": 0.0
+    },
+    "DKT RNN s123": {
+      "auc_reproduzida": 0.8163,
+      "auc_metrics_json": 0.8163,
+      "dif": 0.0
+    }
+  },
+  "conferencia_ok": true,
+  "margens": {
+    "melhor_dkt": "DKT GRU",
+    "melhor_baseline_original": "Regressao logistica (PFA)",
+    "total": {
+      "auc_melhor_dkt": 0.8217,
+      "auc_melhor_baseline_original": 0.7159,
+      "auc_pfa_reforcado": 0.7655,
+      "margem_atual_pts": 10.5762,
+      "margem_justa_pts": 5.6152
+    },
+    "mesma_habilidade": {
+      "auc_melhor_dkt": 0.7451,
+      "auc_melhor_baseline_original": 0.7194,
+      "auc_pfa_reforcado": 0.725,
+      "margem_atual_pts": 2.5691,
+      "margem_justa_pts": 2.0061
+    },
+    "habilidade_diferente": {
+      "auc_melhor_dkt": 0.8946,
+      "auc_melhor_baseline_original": 0.7123,
+      "auc_pfa_reforcado": 0.815,
+      "margem_atual_pts": 18.2277,
+      "margem_justa_pts": 7.9616
+    }
+  }
+}

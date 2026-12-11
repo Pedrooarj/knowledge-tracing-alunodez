@@ -1,0 +1,18 @@
+{
+ "auc": [
+  {"modelo": "DKT (Piech et al., 2015)", "auc": "0,805", "fonte": "medido pelo artigo do DKVMN, Zhang et al., 2017, tabela 1"},
+  {"modelo": "DKVMN (memória externa)", "auc": "0,816", "fonte": "Zhang et al., 2017, tabela 1"},
+  {"modelo": "AKT (atenção)", "auc": "0,835", "fonte": "Ghosh et al., 2020, tabela 2"},
+  {"modelo": "SAKT (atenção)", "auc": "0,848", "fonte": "Pandey e Karypis, 2019, tabela 3"},
+  {"modelo": "DKT e AKT no benchmark pyKT", "auc": "0,742 e 0,765", "fonte": "Liu et al., NeurIPS 2022: pré-processamento padronizado"},
+  {"modelo": "Este trabalho: DKT GRU", "auc": "0,822", "fonte": "3 sementes, mesma versão da base do DKVMN", "nosso": true},
+  {"modelo": "Este trabalho: comparação justa", "auc": "0,765", "fonte": "regressão logística com a mesma informação da rede", "nosso": true}
+ ],
+ "fonte_nota": "Cada artigo usa um pré-processamento, então os números não são diretamente comparáveis. Quando o pyKT padroniza o tratamento, todos caem. Xiong et al. (EDM 2016) já tinham apontado registros duplicados nesta base e uma queda do DKT ao corrigi-los, o mesmo tipo de problema que encontramos.",
+ "produtos": [
+  {"quem": "Duolingo · Birdbrain", "o_que": "Estima a chance de cada aluno acertar cada exercício e ajusta a dificuldade da lição. Em outubro de 2020, já personalizava mais de 20% das lições.", "fonte": "blog do Duolingo, 07/10/2020"},
+  {"quem": "Duolingo · Half-Life Regression", "o_que": "Prevê quando o aluno vai esquecer uma palavra, para revisar na hora certa. O erro caiu 45% ou mais frente às regras anteriores.", "fonte": "Settles e Meeder, ACL 2016"},
+  {"quem": "Riiid · Santa TOEIC", "o_que": "Plataforma coreana de preparação para prova. A base EdNet tem 784 mil alunos e 131 milhões de interações; o modelo SAINT foi feito sobre ela.", "fonte": "Choi et al., 2020; github.com/riiid/ednet"},
+  {"quem": "ASSISTments", "o_que": "Plataforma de exercícios de matemática nos EUA. É de onde vem a base deste trabalho: alunos reais resolvendo questões.", "fonte": "Feng, Heffernan e Koedinger, 2009"}
+ ]
+}

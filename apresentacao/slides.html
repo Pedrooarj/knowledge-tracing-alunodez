@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>O que esse aluno já sabe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+@page { size: 1280px 720px; margin: 0; }
+:root { --bg:#f4f1ea; --ink:#1f2a30; --muted:#5d6468; --line:#d8d2c6; --ok:#2f5d50; --no:#b4532a; --acc:#2f5d50; --just:#5c7c8e; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:#cfc9bd; }
+body { font-family:'Source Sans 3', 'Segoe UI', sans-serif; color:var(--ink); font-variant-numeric: tabular-nums; }
+.slide { width:1280px; height:720px; background:var(--bg); position:relative; padding:64px 80px; margin:24px auto; overflow:hidden; break-after:page; }
+@media print { html, body { background:var(--bg); } .slide { margin:0; } }
+.num { position:absolute; right:44px; bottom:30px; font-size:16px; color:var(--muted); }
+h1, h2, h3 { font-family:'Newsreader', Georgia, serif; font-weight:600; letter-spacing:-0.005em; }
+h1 { font-size:92px; line-height:1.0; }
+h2 { font-size:44px; line-height:1.15; max-width:1080px; margin-bottom:44px; text-wrap:balance; }
+h3 { font-size:26px; margin-bottom:12px; }
+p, li { font-size:24px; line-height:1.4; }
+b { font-weight:600; }
+.title { display:flex; flex-direction:column; justify-content:space-between; }
+.title-wrap { margin-top:90px; }
+.lead { font-size:30px; color:var(--muted); max-width:860px; margin-top:28px; line-height:1.35; }
+.byline { font-size:19px; color:var(--muted); }
+.b { display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:50%; font-size:22px; font-weight:600; margin-right:10px; }
+.b.ok { background:var(--ok); color:var(--bg); }
+.b.no { border:3px solid var(--no); color:var(--no); }
+.b.q { border:3px dashed var(--ink); color:var(--ink); font-family:'Newsreader', serif; }
+.hoje { display:grid; gap:18px; margin-bottom:46px; }
+.linha { display:grid; grid-template-columns:200px 1fr 120px; align-items:center; border-bottom:1px solid var(--line); padding-bottom:14px; }
+.assunto { font-size:26px; }
+.taxa { font-family:'Newsreader', serif; font-size:40px; text-align:right; }
+.dois { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.dois p { color:var(--muted); } .dois b { color:var(--ink); }
+.pergunta { display:grid; grid-template-columns:auto 80px 1fr; align-items:center; gap:24px; margin:30px 0 40px; }
+.seq.grande .b { width:64px; height:64px; font-size:30px; margin-right:12px; }
+.seta { font-size:48px; color:var(--muted); text-align:center; }
+.probs { display:grid; gap:20px; }
+.probs div { display:grid; grid-template-columns:170px 1fr 70px; align-items:center; gap:16px; }
+.probs span { font-size:24px; }
+.probs i { height:14px; background:linear-gradient(to right, var(--acc) var(--v), var(--line) var(--v)); border-radius:7px; }
+.probs b { font-family:'Newsreader', serif; font-size:30px; text-align:right; }
+.nota { font-size:19px; color:var(--muted); }
+.lados { display:grid; grid-template-columns:1fr 90px 1fr; gap:24px; align-items:start; }
+.lados ul { list-style:none; display:grid; gap:18px; }
+.lados li { font-size:23px; border-top:1px solid var(--line); padding-top:14px; }
+.vs { font-family:'Newsreader', serif; font-style:italic; font-size:28px; color:var(--muted); text-align:center; margin-top:60px; }
+.fluxo { display:grid; grid-template-columns:1fr 50px 1fr 50px 1fr; align-items:start; margin:20px 0 56px; }
+.fluxo .n { font-family:'Newsreader', serif; font-size:64px; color:var(--acc); line-height:1; display:block; margin-bottom:10px; }
+.fluxo p { color:var(--muted); font-size:22px; }
+.fluxo .ar { font-size:40px; color:var(--muted); text-align:center; margin-top:84px; }
+.rodape { font-size:21px; color:var(--muted); max-width:1000px; border-top:1px solid var(--line); padding-top:18px; }
+.numeros { display:grid; grid-template-columns:repeat(3,1fr); gap:40px; margin:30px 0 70px; }
+.numeros b { display:block; white-space:nowrap; font-family:'Newsreader', serif; font-size:88px; font-weight:600; line-height:1; }
+.numeros span { font-size:24px; color:var(--muted); }
+.res { display:grid; grid-template-columns:1.7fr 1fr; gap:44px; }
+.barras { display:grid; gap:16px; }
+.bar { display:grid; grid-template-columns:330px 1fr 64px; align-items:center; gap:14px; }
+.val { font-size:20px; text-align:right; }
+.rot { font-size:20px; line-height:1.2; } .rot small { display:block; font-size:15px; color:var(--muted); }
+.trilho { position:relative; height:30px; background:#e7e2d7; border-radius:4px; }
+.trilho i { position:absolute; left:0; top:0; bottom:0; background:#a9a296; border-radius:4px; }
+.bar.justa .trilho i { background:var(--just); }
+.bar.rede .trilho i { background:var(--acc); }
+.bar.rede .rot, .bar.justa .rot { font-weight:600; }
+.eixo { display:flex; justify-content:space-between; margin-left:344px; margin-right:78px; font-size:15px; color:var(--muted); }
+.leitura { display:grid; gap:22px; }
+.leitura p { font-size:20px; line-height:1.45; }
+.curva { width:100%; height:auto; margin-bottom:16px; }
+.curva .g { stroke:var(--line); stroke-width:1; }
+.curva .ylab { font:16px 'Source Sans 3', sans-serif; fill:var(--muted); text-anchor:end; }
+.curva .linha { fill:none; stroke:var(--acc); stroke-width:4; stroke-linejoin:round; }
+.curva .dok { fill:var(--ok); }
+.curva .dno { fill:var(--bg); stroke:var(--no); stroke-width:3; }
+.curva .anot { font:600 19px 'Source Sans 3', sans-serif; fill:var(--ink); }
+.passos { list-style:none; counter-reset:p; display:grid; gap:20px; max-width:1040px; }
+.passos li { counter-increment:p; display:grid; grid-template-columns:70px 1fr; font-size:27px; }
+.passos li::before { content:counter(p); font-family:'Newsreader', serif; font-size:54px; color:var(--acc); line-height:0.9; }
+.fim { position:absolute; left:80px; bottom:52px; font-family:'Newsreader', serif; font-size:40px; }
+.fim .repo { display:block; font-family:'Source Sans 3', sans-serif; font-size:21px; color:var(--muted); margin-top:8px; }
+
+.zona { margin:10px 0 40px; }
+.regua { display:grid; grid-template-columns:40fr 30fr 30fr; height:22px; border-radius:11px; overflow:hidden; }
+.regua .z1 { background:#e2c7b8; } .regua .z2 { background:var(--acc); } .regua .z3 { background:#cfd8d2; }
+.zlab { display:flex; justify-content:space-between; font-size:17px; color:var(--muted); margin:8px 0 26px; }
+.tres { display:grid; grid-template-columns:40fr 30fr 30fr; gap:28px; }
+.tres p { font-size:21px; color:var(--muted); }
+.tres .meio h3 { color:var(--acc); }
+.prods { display:grid; grid-template-columns:repeat(2,1fr); gap:22px 48px; margin-bottom:30px; }
+.prod { border-top:1px solid var(--line); padding-top:12px; }
+.prod h3 { font-size:23px; margin-bottom:4px; } .prod p { font-size:19px; line-height:1.35; } .prod small { font-size:14px; color:var(--muted); }
+.ds { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+.mini { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px; }
+.mini b { display:block; font-family:'Newsreader', serif; font-size:46px; line-height:1; white-space:nowrap; } .mini span { font-size:18px; color:var(--muted); }
+.tb { border-collapse:collapse; width:100%; font-size:19px; margin-bottom:12px; }
+.tb th { text-align:left; font-weight:600; font-size:16px; color:var(--muted); border-bottom:2px solid var(--ink); padding:6px 8px; }
+.tb td { padding:7px 8px; border-bottom:1px solid var(--line); }
+.tb td:not(:first-child), .tb th:not(:first-child) { text-align:right; }
+.tb.pequena { width:420px; margin:-20px 0 14px; }
+.tb.lit td:last-child, .tb.lit th:last-child { text-align:left; font-size:16px; color:var(--muted); }
+.tb.lit tr.nos td { font-weight:600; background:#e4ece8; }
+.hist { display:flex; align-items:flex-end; gap:12px; height:230px; margin:16px 0 14px; border-bottom:2px solid var(--ink); }
+.hcol { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; position:relative; }
+.hcol i { display:block; width:100%; background:var(--just); border-radius:3px 3px 0 0; }
+.hcol b { font-size:15px; margin-bottom:4px; }
+.hcol span { position:absolute; bottom:-26px; font-size:14px; color:var(--muted); white-space:nowrap; }
+.ds .hist + .nota { margin-top:36px; }
+.pipe { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:18px; counter-reset:k; }
+.pipe li { counter-increment:k; display:flex; flex-direction:column; gap:10px; border-top:2px solid var(--ink); padding-top:12px; font-size:19px; }
+.pipe li::before { content:counter(k); font-family:'Newsreader', serif; font-size:46px; color:var(--acc); line-height:1; }
+.pipe b { font-size:22px; } .pipe span { color:var(--muted); line-height:1.35; }
+.pipe code { font-family:'Source Sans 3', sans-serif; font-variant-numeric:tabular-nums; font-size:17px; background:#e9e4d9; padding:6px 8px; border-radius:4px; }
+.tr { display:grid; grid-template-columns:1.25fr 1fr; gap:40px; }
+.tr .curva { margin-bottom:6px; }
+.curva .xlab { font:15px 'Source Sans 3', sans-serif; fill:var(--muted); text-anchor:middle; }
+.leg { display:flex; gap:22px; font-size:17px; margin-bottom:8px; } .leg i { display:inline-block; width:14px; height:14px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+.cfg { list-style:none; display:grid; gap:12px; }
+.cfg li { font-size:19px; line-height:1.35; border-top:1px solid var(--line); padding-top:10px; } .cfg b { display:block; font-size:15px; color:var(--muted); font-weight:600; }
+.bar.cab { font-size:15px; color:var(--muted); } .bar.cab .val { font-size:15px; font-weight:600; }
+.res .bar { grid-template-columns:270px 1fr 56px 76px 56px; gap:10px; }
+.res .eixo { margin-left:280px; margin-right:208px; }
+.val.m { color:var(--muted); font-weight:400; }
+.grps { display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-bottom:28px; }
+.grp h3 { font-size:25px; margin-bottom:4px; } .grp .nota { margin-bottom:16px; }
+.grp .bar { grid-template-columns:200px 1fr 60px; margin-bottom:12px; }
+.passos.menor li { font-size:23px; }
+.marca { display:flex; align-items:center; gap:14px; margin-top:-40px; } .marca img { width:56px; height:56px; } .marca span { font-family:'Newsreader', serif; font-size:30px; }
+.tb.cmp td, .tb.cmp th { text-align:left !important; vertical-align:top; font-size:19px; padding:12px 10px; }
+.tb.cmp td:first-child { font-weight:600; width:220px; }
+.tb.cmp .sim { color:var(--ok); font-weight:600; } .tb.cmp .nao { color:var(--no); font-weight:600; }
+.tb.cmp { margin-bottom:30px; }
+.lim li { font-size:21px; margin-bottom:10px; } .lim ul { padding-left:22px; }
+</style></head>
+<body><section class="slide title">
+<div class="title-wrap">
+<h1>O que esse aluno<br>já sabe?</h1>
+<p class="lead">Uma rede neural que acompanha o aprendizado, resposta a resposta, para escolher a próxima questão do Alunodez.</p>
+</div>
+<div class="marca"><img src="alunodez-logo.png" alt="Logo do Alunodez"><span>Alunodez</span></div>
+<p class="byline">Pedro Otávio · Aprendizado Profundo, UFRN/IMD · Prof. Patrick Terrematte · 11 de dezembro de 2026</p>
+<div class="num">1</div></section><section class="slide ">
+<h2>Por que isso importa: o aluno aprende mais quando a questão está na medida</h2>
+<div class="zona">
+  <div class="regua"><i class="z1"></i><i class="z2"></i><i class="z3"></i></div>
+  <div class="zlab"><span>0%</span><span>chance de acertar</span><span>100%</span></div>
+  <div class="tres">
+    <div><h3>Difícil demais</h3><p>O aluno erra, se frustra e desiste da sessão.</p></div>
+    <div class="meio"><h3>Na medida</h3><p>Ele ainda não domina, mas consegue. É onde mais aprende.</p></div>
+    <div><h3>Fácil demais</h3><p>Gasta tempo no que já sabe.</p></div>
+  </div>
+</div>
+<p class="rodape">Para acertar a medida, o sistema precisa estimar o que cada aluno já sabe, a cada resposta. É isso que este trabalho testa com deep learning.</p>
+<div class="num">2</div></section><section class="slide ">
+<h2>Hoje, o Alunodez escolhe as questões do Treino pela taxa de acerto recente de cada assunto</h2>
+<div class="hoje">
+  <div class="linha"><span class="assunto">Frações</span><span class="seq"><span class="b ok">✓</span><span class="b no">✕</span><span class="b ok">✓</span><span class="b ok">✓</span><span class="b no">✕</span></span><span class="taxa">60%</span></div>
+  <div class="linha"><span class="assunto">Equações</span><span class="seq"><span class="b ok">✓</span><span class="b ok">✓</span><span class="b no">✕</span></span><span class="taxa">67%</span></div>
+  <div class="linha"><span class="assunto">Porcentagem</span><span class="seq"><span class="b no">✕</span><span class="b no">✕</span></span><span class="taxa">0%</span></div>
+</div>
+<div class="dois">
+  <p><b>Cada assunto é olhado sozinho.</b> Errar frações não diz nada sobre equações.</p>
+  <p><b>Não aprende com os outros alunos.</b> A regra é a mesma para todo mundo.</p>
+</div>
+<div class="num">3</div></section><section class="slide ">
+<h2>A pergunta: dado tudo o que o aluno respondeu, qual a chance de ele acertar a próxima questão de cada assunto?</h2>
+<div class="pergunta">
+  <div class="seq grande"><span class="b ok">✓</span><span class="b no">✕</span><span class="b ok">✓</span><span class="b ok">✓</span><span class="b no">✕</span><span class="b q">?</span></div>
+  <div class="seta">→</div>
+  <div class="probs">
+    <div><span>Frações</span><i style="--v:78%"></i><b>78%</b></div>
+    <div><span>Equações</span><i style="--v:45%"></i><b>45%</b></div>
+    <div><span>Porcentagem</span><i style="--v:61%"></i><b>61%</b></div>
+  </div>
+</div>
+<p class="nota">Exemplo ilustrativo. Com essa chance, o sistema escolhe uma questão nem fácil nem difícil demais.</p>
+<div class="num">4</div></section><section class="slide ">
+<h2>Isso já é feito? Sim, em plataformas grandes de ensino</h2>
+<div class="prods"><div class="prod"><h3>Duolingo · Birdbrain</h3><p>Estima a chance de cada aluno acertar cada exercício e ajusta a dificuldade da lição. Em outubro de 2020, já personalizava mais de 20% das lições.</p><small>blog do Duolingo, 07/10/2020</small></div><div class="prod"><h3>Duolingo · Half-Life Regression</h3><p>Prevê quando o aluno vai esquecer uma palavra, para revisar na hora certa. O erro caiu 45% ou mais frente às regras anteriores.</p><small>Settles e Meeder, ACL 2016</small></div><div class="prod"><h3>Riiid · Santa TOEIC</h3><p>Plataforma coreana de preparação para prova. A base EdNet tem 784 mil alunos e 131 milhões de interações; o modelo SAINT foi feito sobre ela.</p><small>Choi et al., 2020; github.com/riiid/ednet</small></div><div class="prod"><h3>ASSISTments</h3><p>Plataforma de exercícios de matemática nos EUA. É de onde vem a base deste trabalho: alunos reais resolvendo questões.</p><small>Feng, Heffernan e Koedinger, 2009</small></div></div>
+<p class="rodape">No Brasil, plataformas de ENEM falam em ensino adaptativo, mas não achamos detalhe técnico público. O Alunodez ainda usa uma regra fixa.</p>
+<div class="num">5</div></section><section class="slide ">
+<h2>O que quisemos avaliar: uma rede neural acompanha o aluno melhor do que as regras simples?</h2>
+<div class="lados">
+  <div>
+    <h3>Regras simples</h3>
+    <ul>
+      <li><b>Média das últimas 5 respostas.</b> Parecida com o Alunodez hoje.</li>
+      <li><b>BKT (1995).</b> Cada assunto tem dois estados: sabe ou não sabe.</li>
+      <li><b>Contagem de acertos e erros</b> em cada assunto (regressão logística).</li>
+    </ul>
+  </div>
+  <div class="vs">contra</div>
+  <div>
+    <h3>Rede recorrente (DKT, 2015)</h3>
+    <ul>
+      <li>Lê as respostas <b>na ordem</b>, como uma frase.</li>
+      <li>Guarda um <b>resumo do aluno</b> numa memória que muda a cada resposta.</li>
+      <li>Devolve a chance de acerto em <b>todos os assuntos</b> de uma vez.</li>
+    </ul>
+  </div>
+</div>
+<div class="num">6</div></section><section class="slide ">
+<h2>O dataset: ASSISTments 2009, respostas reais de alunos de matemática</h2>
+<div class="ds">
+  <div>
+    <div class="mini"><div><b>326 mil</b><span>respostas</span></div><div><b>4.029</b><span>alunos</span></div><div><b>110</b><span>assuntos</span></div></div>
+    <table class="tb"><tr><th>Parte</th><th>Alunos</th><th>Respostas</th><th>Acerto</th></tr><tr><td>Treino</td><td>2.221</td><td>176.614</td><td>66,0%</td></tr><tr><td>Validação</td><td>610</td><td>47.514</td><td>65,2%</td></tr><tr><td>Teste</td><td>1.198</td><td>101.387</td><td>65,9%</td></tr></table>
+    <p class="nota">Versão corrigida que acompanha o artigo do DKVMN (2017). Cada aluno está em uma parte só.</p>
+  </div>
+  <div>
+    <h3>Respostas por aluno</h3>
+    <div class="hist"><div class="hcol"><b>938</b><i style="height:86%"></i><span>2-9</span></div><div class="hcol"><b>1090</b><i style="height:100%"></i><span>10-24</span></div><div class="hcol"><b>739</b><i style="height:68%"></i><span>25-49</span></div><div class="hcol"><b>483</b><i style="height:44%"></i><span>50-99</span></div><div class="hcol"><b>403</b><i style="height:37%"></i><span>100-199</span></div><div class="hcol"><b>198</b><i style="height:18%"></i><span>200-499</span></div><div class="hcol"><b>178</b><i style="height:16%"></i><span>500+</span></div></div>
+    <p class="nota">Metade dos alunos tem até 24 respostas; 19% passam de 100, e esses são cortados em janelas.</p>
+  </div>
+</div>
+<div class="num">7</div></section><section class="slide ">
+<h2>Por que esta base serve ao Alunodez, e onde ela não serve</h2>
+<table class="tb cmp">
+<tr><th></th><th>ASSISTments (esta base)</th><th>Treino do Alunodez</th><th>Simulado e correção do ENEM</th></tr>
+<tr><td>Como o aluno responde</td><td>Exercícios em sequência, com correção na hora</td><td>Sessões de 10 questões, com correção na hora</td><td>A prova inteira de uma vez, sem correção no meio</td></tr>
+<tr><td>Aprende entre uma questão e outra?</td><td class="sim">Sim</td><td class="sim">Sim</td><td class="nao">Não</td></tr>
+<tr><td>Modelo que serve</td><td>Rastreio do conhecimento (este trabalho)</td><td>Rastreio do conhecimento</td><td>Avaliação por TRI, como o próprio ENEM, e diagnóstico por habilidade</td></tr>
+</table>
+<p class="rodape">Este estudo mira o Treino, que tem a mesma dinâmica da base. Para o simulado, o próximo passo é outro modelo de avaliação, treinado com os microdados do ENEM (INEP): eles trazem a resposta de cada candidato a cada questão e a habilidade da matriz de cada questão.</p>
+<div class="num">8</div></section><section class="slide ">
+<h2>Como a rede funciona</h2>
+<div class="fluxo">
+  <div><span class="n">1</span><h3>Entra uma resposta</h3><p>Qual assunto e se acertou ou errou.</p></div>
+  <div class="ar">→</div>
+  <div><span class="n">2</span><h3>A memória atualiza</h3><p>Uma camada recorrente (LSTM, GRU ou RNN) com 128 números que resumem o aluno até ali.</p></div>
+  <div class="ar">→</div>
+  <div><span class="n">3</span><h3>Sai a previsão</h3><p>A chance de acertar a próxima questão em cada um dos 110 assuntos.</p></div>
+</div>
+<table class="tb pequena"><tr><th>Camada recorrente</th><th>Parâmetros</th></tr><tr><td>LSTM</td><td>127.662</td></tr><tr><td>GRU</td><td>102.830</td></tr><tr><td>RNN simples</td><td>53.166</td></tr></table>
+<p class="nota">Embedding de 221 tokens em 64 dimensões, dropout de 0,2, saída de 128 para 110 com sigmoide. Treinada do zero: não existe rede pré-treinada para esses assuntos.</p>
+<div class="num">9</div></section><section class="slide ">
+<h2>O treino: converge em poucas épocas, em CPU</h2>
+<div class="tr">
+  <div>
+    <svg viewBox="0 0 700 380" class="curva"><line x1="60" x2="680" y1="336.0" y2="336.0" class="g"/><text x="50" y="341.0" class="ylab">0,76</text><line x1="60" x2="680" y1="256.0" y2="256.0" class="g"/><text x="50" y="261.0" class="ylab">0,78</text><line x1="60" x2="680" y1="176.0" y2="176.0" class="g"/><text x="50" y="181.0" class="ylab">0,80</text><line x1="60" x2="680" y1="96.0" y2="96.0" class="g"/><text x="50" y="101.0" class="ylab">0,82</text><line x1="60" x2="680" y1="16.0" y2="16.0" class="g"/><text x="50" y="21.0" class="ylab">0,84</text><text x="60.0" y="364" class="xlab">1</text><text x="122.0" y="364" class="xlab">3</text><text x="184.0" y="364" class="xlab">5</text><text x="246.0" y="364" class="xlab">7</text><text x="308.0" y="364" class="xlab">9</text><text x="370.0" y="364" class="xlab">11</text><text x="432.0" y="364" class="xlab">13</text><text x="494.0" y="364" class="xlab">15</text><text x="556.0" y="364" class="xlab">17</text><text x="618.0" y="364" class="xlab">19</text><text x="680.0" y="364" class="xlab">21</text><polyline points="60.0,317.2 91.0,183.1 122.0,135.8 153.0,116.0 184.0,109.0 215.0,99.3 246.0,101.1 277.0,98.2 308.0,95.3 339.0,92.8 370.0,95.2 401.0,92.6 432.0,92.1 463.0,100.1 494.0,95.8 525.0,102.4 556.0,106.2" fill="none" stroke="#b4532a" stroke-width="3.5"/><circle cx="432.0" cy="92.1" r="6" fill="#b4532a"/><polyline points="60.0,231.3 91.0,150.9 122.0,124.8 153.0,102.9 184.0,95.4 215.0,90.5 246.0,85.6 277.0,83.1 308.0,77.9 339.0,74.8 370.0,79.0 401.0,75.7 432.0,76.6 463.0,72.0 494.0,71.9 525.0,76.7 556.0,76.3 587.0,76.4 618.0,78.4" fill="none" stroke="#2f5d50" stroke-width="3.5"/><circle cx="494.0" cy="71.9" r="6" fill="#2f5d50"/><polyline points="60.0,241.3 91.0,164.2 122.0,134.6 153.0,118.5 184.0,106.9 215.0,102.6 246.0,100.4 277.0,102.2 308.0,96.1 339.0,91.5 370.0,93.3 401.0,95.6 432.0,90.8 463.0,95.9 494.0,90.4 525.0,91.9 556.0,90.2 587.0,95.5 618.0,94.6 649.0,94.1 680.0,103.7" fill="none" stroke="#5c7c8e" stroke-width="3.5"/><circle cx="556.0" cy="90.2" r="6" fill="#5c7c8e"/><text x="380" y="380" class="xlab">época</text></svg>
+    <div class="leg"><span><i style="background:#b4532a"></i>LSTM · 28 s</span><span><i style="background:#2f5d50"></i>GRU · 66 s</span><span><i style="background:#5c7c8e"></i>RNN · 30 s</span></div>
+    <p class="nota">AUC na validação a cada época (semente 42). O ponto marca a melhor época, que é o modelo guardado.</p>
+  </div>
+  <ul class="cfg">
+    <li><b>Otimizador</b> Adam, taxa 0,001, lote de 64</li>
+    <li><b>Perda</b> entropia cruzada binária, só nos alvos reais</li>
+    <li><b>Parada</b> até 25 épocas; para se a validação não melhora em 4</li>
+    <li><b>Estabilidade</b> recorrência ortogonal e corte do gradiente em norma 1</li>
+    <li><b>Repetição</b> 3 sementes (42, 7, 123): desvio menor que 0,001 de AUC</li>
+    <li><b>Tempo</b> as três redes juntas levam 2,1 min; o BKT leva 3,4 min</li>
+  </ul>
+</div>
+<div class="num">10</div></section><section class="slide ">
+<h2>A rede acerta mais. Mas a vantagem real é metade do que parecia.</h2>
+<div class="res">
+  <div class="barras"><div class="bar cab"><div></div><div>AUC</div><b class="val"></b><b class="val">Acurácia</b><b class="val">Brier</b></div><div class="bar "><div class="rot">Média das últimas 5<small>parecida com o Alunodez hoje</small></div><div class="trilho"><i style="width:52.7%"></i></div><b class="val">0,684</b><b class="val m">0,689</b><b class="val m">0,232</b></div><div class="bar "><div class="rot">BKT<small>sabe ou não sabe</small></div><div class="trilho"><i style="width:60.1%"></i></div><b class="val">0,710</b><b class="val m">0,715</b><b class="val m">0,193</b></div><div class="bar "><div class="rot">Contagem de acertos e erros<small>regressão logística (PFA)</small></div><div class="trilho"><i style="width:61.7%"></i></div><b class="val">0,716</b><b class="val m">0,713</b><b class="val m">0,192</b></div><div class="bar justa"><div class="rot">Contagem + o que a rede também vê<small>comparação justa</small></div><div class="trilho"><i style="width:75.9%"></i></div><b class="val">0,765</b><b class="val m">0,739</b><b class="val m">0,177</b></div><div class="bar rede"><div class="rot">Rede recorrente (GRU)<small>deep learning</small></div><div class="trilho"><i style="width:91.9%"></i></div><b class="val">0,822</b><b class="val m">0,773</b><b class="val m">0,154</b></div>
+    <div class="eixo"><span>AUC: 0,5 = chute</span><span>1 = perfeito</span></div>
+    <p class="nota">Brier: erro médio da probabilidade, quanto menor melhor. Rede: média de 3 sementes.</p>
+  </div>
+  <div class="leitura">
+    <p><b>Como ler a nota (AUC).</b> É a chance de o modelo dar uma nota maior a quem vai acertar do que a quem vai errar.</p>
+    <p><b>O que achamos.</b> Na base, questão com mais de um assunto aparece repetida, com a mesma resposta. A rede via isso; as regras não. Dando a mesma informação à regra, a diferença cai de 10,6 para 5,6 pontos.</p>
+  </div>
+</div>
+<div class="num">11</div></section><section class="slide ">
+<h2>Onde a rede ganha: principalmente quando o assunto muda</h2>
+<div class="grps">
+<div class="grp"><h3>Resposta anterior do mesmo assunto</h3><p class="nota">55% dos casos · 67% repetem a resposta anterior</p><div class="bar "><div class="rot">Repete a resposta anterior</div><div class="trilho"><i style="width:30.9%"></i></div><b class="val">0,639</b></div><div class="bar justa"><div class="rot">Comparação justa</div><div class="trilho"><i style="width:50.0%"></i></div><b class="val">0,725</b></div><div class="bar rede"><div class="rot">Rede (GRU)</div><div class="trilho"><i style="width:54.5%"></i></div><b class="val">0,745</b></div></div>
+<div class="grp"><h3>Resposta anterior de outro assunto</h3><p class="nota">45% dos casos · 78% repetem a resposta anterior</p><div class="bar "><div class="rot">Repete a resposta anterior</div><div class="trilho"><i style="width:54.0%"></i></div><b class="val">0,743</b></div><div class="bar justa"><div class="rot">Comparação justa</div><div class="trilho"><i style="width:70.0%"></i></div><b class="val">0,815</b></div><div class="bar rede"><div class="rot">Rede (GRU)</div><div class="trilho"><i style="width:87.7%"></i></div><b class="val">0,895</b></div></div>
+</div>
+<p class="rodape">No mesmo assunto, a rede ganha 2,0 pontos da comparação justa. Quando o assunto muda, ganha 8,0: parte é relação real entre assuntos, parte é a questão repetida. Sem o código da questão, não dá para separar as duas.</p>
+<div class="num">12</div></section><section class="slide ">
+<h2>Como ficamos frente à literatura nesta mesma base</h2>
+<table class="tb lit"><tr><th>Modelo</th><th>AUC</th><th>Fonte</th></tr><tr class=""><td>DKT (Piech et al., 2015)</td><td>0,805</td><td>medido pelo artigo do DKVMN, Zhang et al., 2017, tabela 1</td></tr><tr class=""><td>DKVMN (memória externa)</td><td>0,816</td><td>Zhang et al., 2017, tabela 1</td></tr><tr class=""><td>AKT (atenção)</td><td>0,835</td><td>Ghosh et al., 2020, tabela 2</td></tr><tr class=""><td>SAKT (atenção)</td><td>0,848</td><td>Pandey e Karypis, 2019, tabela 3</td></tr><tr class=""><td>DKT e AKT no benchmark pyKT</td><td>0,742 e 0,765</td><td>Liu et al., NeurIPS 2022: pré-processamento padronizado</td></tr><tr class="nos"><td>Este trabalho: DKT GRU</td><td>0,822</td><td>3 sementes, mesma versão da base do DKVMN</td></tr><tr class="nos"><td>Este trabalho: comparação justa</td><td>0,765</td><td>regressão logística com a mesma informação da rede</td></tr></table>
+<p class="nota">Cada artigo usa um pré-processamento, então os números não são diretamente comparáveis. Quando o pyKT padroniza o tratamento, todos caem. Xiong et al. (EDM 2016) já tinham apontado registros duplicados nesta base e uma queda do DKT ao corrigi-los, o mesmo tipo de problema que encontramos.</p>
+<div class="num">13</div></section><section class="slide ">
+<h2>Na prática: a chance de acerto sobe e desce a cada resposta do aluno</h2>
+<svg viewBox="0 0 1080 330" class="curva" role="img" aria-label="Chance de acerto do aluno no assunto 14">
+<line x1="60" x2="1060" y1="222.5" y2="222.5" class="g"/><text x="48" y="228.5" class="ylab">25%</text><line x1="60" x2="1060" y1="155.0" y2="155.0" class="g"/><text x="48" y="161.0" class="ylab">50%</text><line x1="60" x2="1060" y1="87.5" y2="87.5" class="g"/><text x="48" y="93.5" class="ylab">75%</text><line x1="60" x2="1060" y1="20.0" y2="20.0" class="g"/><text x="48" y="26.0" class="ylab">100%</text>
+<polyline points="60.0,145.3 105.5,168.2 150.9,119.4 196.4,155.5 241.8,95.9 287.3,73.5 332.7,141.2 378.2,115.0 423.6,111.5 469.1,123.1 514.5,136.6 560.0,150.7 605.5,163.9 650.9,156.3 696.4,163.9 741.8,170.4 787.3,178.2 832.7,187.7 878.2,167.4 923.6,140.7 969.1,125.0 1014.5,133.7 1060.0,98.8" class="linha"/>
+<circle cx="105.5" cy="316" r="9" class="dno"/><circle cx="150.9" cy="316" r="9" class="dok"/><circle cx="196.4" cy="316" r="9" class="dno"/><circle cx="241.8" cy="316" r="9" class="dok"/><circle cx="287.3" cy="316" r="9" class="dok"/><circle cx="650.9" cy="316" r="9" class="dno"/><circle cx="696.4" cy="316" r="9" class="dno"/><circle cx="741.8" cy="316" r="9" class="dno"/><circle cx="787.3" cy="316" r="9" class="dno"/><circle cx="832.7" cy="316" r="9" class="dno"/><circle cx="878.2" cy="316" r="9" class="dok"/><circle cx="923.6" cy="316" r="9" class="dok"/><circle cx="969.1" cy="316" r="9" class="dok"/>
+<text x="832.7" y="221.7" class="anot" text-anchor="middle">errou 5 seguidas: 38%</text>
+<text x="955.1" y="85.0" class="anot" text-anchor="end">acertou 3: 61%</text>
+</svg>
+<p class="nota">Aluno real do teste, um assunto da base. Bolinha cheia = acertou; vazia = errou. É essa curva que escolheria a próxima questão.</p>
+<div class="num">14</div></section><section class="slide ">
+<h2>Principais conclusões</h2>
+<ol class="passos menor">
+  <li><span><b>Deep learning ganha das regras simples:</b> 0,822 de AUC contra 0,716 da melhor regra clássica e 0,684 da regra parecida com a do Alunodez.</span></li>
+  <li><span><b>A comparação justa importa:</b> com a mesma informação, a vantagem cai de 10,6 para 5,6 pontos. Conhecer os dados pesou tanto quanto escolher o modelo.</span></li>
+  <li><span><b>LSTM, GRU e RNN empatam:</b> com janelas de 100 respostas, a célula simples basta.</span></li>
+  <li><span><b>É viável para o Alunodez:</b> rede pequena, treino em minutos em CPU. O gargalo é ter o dado, não o modelo.</span></li>
+</ol>
+<div class="num">15</div></section><section class="slide ">
+<h2>O que este resultado ainda não prova</h2>
+<div class="dois lim">
+  <div><h3>Do experimento</h3><ul>
+    <li>Matemática do fundamental nos EUA, não ENEM.</li>
+    <li>3 sementes numa única divisão; sem busca de hiperparâmetros.</li>
+    <li>Separação por aluno; no produto, a validação tem de ser no tempo.</li>
+    <li>Sem o código da questão, a repetição não sai da base.</li>
+  </ul></div>
+  <div><h3>Do modelo</h3><ul>
+    <li>A chance pode cair depois de um acerto (sem garantia de coerência).</li>
+    <li>Prevê por assunto, não pela dificuldade de cada questão.</li>
+    <li>Difícil explicar ao aluno por que a chance caiu.</li>
+    <li>Não usa o tempo entre respostas: não modela esquecimento.</li>
+  </ul></div>
+</div>
+<div class="num">16</div></section><section class="slide ">
+<h2>O que muda no Alunodez</h2>
+<ol class="passos">
+  <li><span><b>Guardar cada resposta</b> numa tabela: aluno, questão, assunto, acerto e data.</span></li>
+  <li><span><b>Treinar com os alunos do Alunodez</b> e só trocar o motor atual se a rede ganhar dele.</span></li>
+  <li><span><b>Escolher a próxima questão</b> onde a chance de acerto fica entre 40% e 70%: nem fácil, nem impossível.</span></li>
+  <li><span><b>No simulado do ENEM</b>, um modelo de avaliação próprio: TRI e diagnóstico por habilidade, com os microdados do INEP.</span></li>
+</ol>
+<p class="fim">Obrigado. Perguntas?<span class="repo">Código e resultados: github.com/Pedrooarj/knowledge-tracing-alunodez</span></p>
+<div class="num">17</div></section></body></html>

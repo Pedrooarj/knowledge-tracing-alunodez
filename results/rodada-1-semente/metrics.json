@@ -1,0 +1,78 @@
+{
+  "dados": {
+    "treino": {
+      "sequencias": 2221,
+      "interacoes": 176614,
+      "taxa_acerto": 0.6601
+    },
+    "validacao": {
+      "sequencias": 610,
+      "interacoes": 47514,
+      "taxa_acerto": 0.6517
+    },
+    "teste": {
+      "sequencias": 1198,
+      "interacoes": 101387,
+      "taxa_acerto": 0.6591
+    },
+    "habilidades_usadas": 110
+  },
+  "resultados_teste": {
+    "Media movel (ultimas 5)": {
+      "auc": 0.6843,
+      "acuracia": 0.6892,
+      "brier": 0.2315
+    },
+    "Regressao logistica (PFA)": {
+      "auc": 0.7159,
+      "acuracia": 0.713,
+      "brier": 0.1922
+    },
+    "BKT": {
+      "auc": 0.7102,
+      "acuracia": 0.7154,
+      "brier": 0.1932
+    },
+    "DKT LSTM": {
+      "auc": 0.8171,
+      "acuracia": 0.7696,
+      "brier": 0.1556
+    },
+    "DKT GRU": {
+      "auc": 0.8224,
+      "acuracia": 0.7728,
+      "brier": 0.1534
+    },
+    "DKT RNN": {
+      "auc": 0.8168,
+      "acuracia": 0.7697,
+      "brier": 0.1557
+    }
+  },
+  "parametros": {
+    "DKT LSTM": 127662,
+    "DKT GRU": 102830,
+    "DKT RNN": 53166
+  },
+  "segundos": {
+    "Media movel (ultimas 5)": 0.9,
+    "Regressao logistica (PFA)": 1.2,
+    "BKT": 216.2,
+    "DKT LSTM": 36.5,
+    "DKT GRU": 68.4,
+    "DKT RNN": 36.8
+  },
+  "config": {
+    "janela": 100,
+    "epocas_max": 25,
+    "paciencia": 4,
+    "batch": 64,
+    "lr": 0.001,
+    "embedding": 64,
+    "oculto": 128,
+    "dropout": 0.2,
+    "semente": 42,
+    "torch": "2.15.0+cpu"
+  },
+  "n_alvos_teste": 100189
+}
